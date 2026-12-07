@@ -1,0 +1,238 @@
+from pathlib import Path
+import zipfile, textwrap
+
+base = Path("/mnt/data/name_personal_brand_site")
+base.mkdir(exist_ok=True)
+
+files = {
+"index.html": r'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NAME — Creator, storyteller and creative collaborator.">
+  <title>NAME. — Personal Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="NAME home">NAME<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#about" data-ko="소개" data-en="ABOUT">소개</a>
+      <a href="#work" data-ko="포트폴리오" data-en="WORK">포트폴리오</a>
+      <a href="#collab" data-ko="협업" data-en="COLLABORATION">협업</a>
+      <a href="#contact" data-ko="문의" data-en="CONTACT">문의</a>
+      <button class="lang-toggle" id="langToggle" type="button">EN</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <p class="eyebrow" data-ko="크리에이터 · 영상 · 스토리텔링" data-en="CREATOR · FILM · STORYTELLING">크리에이터 · 영상 · 스토리텔링</p>
+      <h1 data-ko="새로운 경험을<br>기록하고 만듭니다." data-en="Creating stories.<br>Capturing experiences.">새로운 경험을<br>기록하고 만듭니다.</h1>
+      <p class="hero-copy" data-ko="여행과 일상 속 순간을 나만의 시선으로 담아내는 크리에이터 NAME입니다." data-en="I'm NAME, a creator capturing travel and everyday moments through my own perspective.">여행과 일상 속 순간을 나만의 시선으로 담아내는 크리에이터 NAME입니다.</p>
+      <a class="text-link" href="#work"><span data-ko="작업물 보기" data-en="EXPLORE MY WORK">작업물 보기</span> <span aria-hidden="true">↗</span></a>
+      <div class="hero-visual">
+        <div class="visual-caption"><span>VISUAL JOURNAL</span><span>01 / 04</span></div>
+        <div class="visual-shape shape-one"></div>
+        <div class="visual-shape shape-two"></div>
+        <p class="visual-word">MOMENTS<br>IN MOTION.</p>
+      </div>
+    </section>
+
+    <section class="section-wrap about section-block" id="about">
+      <p class="eyebrow">01 / ABOUT</p>
+      <div class="section-heading">
+        <h2 data-ko="나의 시선으로<br>세상을 기록합니다." data-en="A perspective<br>of my own.">나의 시선으로<br>세상을 기록합니다.</h2>
+        <div>
+          <p data-ko="안녕하세요. 크리에이터 NAME입니다. 다양한 장소와 사람, 경험에서 영감을 얻어 영상과 콘텐츠로 이야기를 만듭니다." data-en="Hello, I'm NAME. I find inspiration in places, people and experiences, and turn them into visual stories and content.">안녕하세요. 크리에이터 NAME입니다. 다양한 장소와 사람, 경험에서 영감을 얻어 영상과 콘텐츠로 이야기를 만듭니다.</p>
+          <p class="muted" data-ko="이곳에서 활동과 프로젝트, 협업 소식을 확인할 수 있습니다." data-en="Explore my projects, creative activities and collaboration opportunities here.">이곳에서 활동과 프로젝트, 협업 소식을 확인할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap work section-block" id="work">
+      <div class="section-topline"><p class="eyebrow">02 / SELECTED WORK</p><span class="muted" data-ko="대표 작업" data-en="FEATURED PROJECTS">대표 작업</span></div>
+      <div class="work-grid">
+        <article class="work-card">
+          <div class="work-image image-travel"><span>PROJECT 01</span><b>TRAVEL<br>JOURNAL</b></div>
+          <div class="work-meta"><h3 data-ko="여행 영상" data-en="Travel Film">여행 영상</h3><p data-ko="장소와 순간을 담은 영상 콘텐츠" data-en="Visual stories from places and moments">장소와 순간을 담은 영상 콘텐츠</p></div>
+        </article>
+        <article class="work-card">
+          <div class="work-image image-creative"><span>PROJECT 02</span><b>CREATIVE<br>STORIES</b></div>
+          <div class="work-meta"><h3 data-ko="크리에이티브 프로젝트" data-en="Creative Projects">크리에이티브 프로젝트</h3><p data-ko="아이디어를 콘텐츠로 구현한 작업" data-en="Ideas transformed into engaging content">아이디어를 콘텐츠로 구현한 작업</p></div>
+        </article>
+        <article class="work-card">
+          <div class="work-image image-brand"><span>PROJECT 03</span><b>BRAND<br>COLLAB</b></div>
+          <div class="work-meta"><h3 data-ko="브랜드 협업" data-en="Brand Collaboration">브랜드 협업</h3><p data-ko="브랜드와 함께 만드는 콘텐츠" data-en="Content created with brands and partners">브랜드와 함께 만드는 콘텐츠</p></div>
+        </article>
+      </div>
+      <p class="note" data-ko="※ 현재는 디자인 예시입니다. 실제 사진과 영상으로 교체할 수 있습니다." data-en="※ These are visual placeholders. Replace them with your own photos and videos.">※ 현재는 디자인 예시입니다. 실제 사진과 영상으로 교체할 수 있습니다.</p>
+    </section>
+
+    <section class="collab section-block" id="collab">
+      <div class="section-wrap collab-inner">
+        <p class="eyebrow">03 / COLLABORATION</p>
+        <h2 data-ko="함께 만들<br>새로운 가능성." data-en="Let's create<br>what's next.">함께 만들<br>새로운 가능성.</h2>
+        <p data-ko="기업, 브랜드, 크리에이터, 미디어 및 다양한 파트너와의 프로젝트 제안을 기다립니다." data-en="I'm open to project proposals from companies, brands, creators, media and creative partners.">기업, 브랜드, 크리에이터, 미디어 및 다양한 파트너와의 프로젝트 제안을 기다립니다.</p>
+        <a class="light-link" href="#contact"><span data-ko="협업 문의하기" data-en="LET'S COLLABORATE">협업 문의하기</span> ↗</a>
+      </div>
+    </section>
+
+    <section class="section-wrap contact section-block" id="contact">
+      <p class="eyebrow">04 / CONTACT</p>
+      <div class="contact-layout">
+        <h2 data-ko="프로젝트를<br>함께 시작해요." data-en="Have a project<br>in mind?">프로젝트를<br>함께 시작해요.</h2>
+        <div>
+          <p data-ko="협업 및 비즈니스 관련 문의는 아래 이메일로 연락해 주세요." data-en="For collaboration and business inquiries, feel free to reach out by email.">협업 및 비즈니스 관련 문의는 아래 이메일로 연락해 주세요.</p>
+          <a class="email-link" href="mailto:hello@example.com">hello@example.com ↗</a>
+          <p class="note" data-ko="※ 공개 전에 이메일 주소를 본인의 주소로 변경하세요." data-en="※ Replace this placeholder with your email before publishing.">※ 공개 전에 이메일 주소를 본인의 주소로 변경하세요.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="logo" href="#home">NAME<span>.</span></a>
+    <p>© <span id="year"></span> NAME. ALL RIGHTS RESERVED.</p>
+    <a href="#home" data-ko="맨 위로 ↑" data-en="BACK TO TOP ↑">맨 위로 ↑</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
+''',
+"style.css": r'''* { box-sizing: border-box; }
+:root { --ink:#171717; --muted:#777; --line:#e8e8e8; --paper:#fff; --soft:#f3f2ef; }
+html { scroll-behavior:smooth; }
+body { margin:0; color:var(--ink); background:var(--paper); font-family:"DM Sans","Noto Sans KR",sans-serif; }
+a { color:inherit; text-decoration:none; }
+button { font:inherit; }
+.site-header { height:78px; padding:0 7%; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:10; }
+.logo { font-size:24px; font-weight:700; letter-spacing:-1.5px; }
+.logo span { color:#999; }
+.nav { display:flex; align-items:center; gap:34px; font-size:11px; letter-spacing:1.2px; }
+.nav a { transition:opacity .2s; }
+.nav a:hover,.text-link:hover { opacity:.55; }
+.lang-toggle { border:1px solid #ddd; background:white; border-radius:30px; padding:8px 13px; font-size:10px; cursor:pointer; }
+.menu-toggle { display:none; border:0; background:none; font-size:23px; cursor:pointer; }
+.section-wrap { width:min(1120px,86%); margin:0 auto; }
+.hero { padding-top:105px; }
+.eyebrow { font-size:10px; letter-spacing:2px; color:#777; margin:0 0 28px; }
+.hero h1 { font-size:clamp(48px,8vw,100px); line-height:1.08; letter-spacing:-5px; font-weight:500; margin:0; }
+.hero-copy { margin:27px 0 22px; color:#666; font-size:14px; line-height:1.9; }
+.text-link { display:inline-block; font-size:11px; letter-spacing:1px; border-bottom:1px solid #222; padding-bottom:8px; }
+.hero-visual { height:390px; margin-top:75px; position:relative; overflow:hidden; background:linear-gradient(115deg,#d9d8d1,#a9aaa4 52%,#666d69); }
+.visual-caption { position:absolute; top:22px; left:25px; right:25px; display:flex; justify-content:space-between; color:white; font-size:9px; letter-spacing:1.5px; z-index:2; }
+.visual-shape { position:absolute; border-radius:50%; filter:blur(1px); }
+.shape-one { width:430px; height:430px; right:8%; top:55px; background:linear-gradient(140deg,#d9d7c9,#666d69 70%); opacity:.85; }
+.shape-two { width:650px; height:180px; left:-5%; bottom:-90px; background:#343b39; transform:rotate(-8deg); }
+.visual-word { position:absolute; right:8%; bottom:18px; color:#fff; font-size:clamp(30px,5vw,64px); line-height:.9; letter-spacing:-2px; font-weight:600; text-align:right; }
+.section-block { padding-top:135px; padding-bottom:135px; }
+.section-heading,.contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:start; }
+h2 { font-size:clamp(38px,5vw,64px); line-height:1.15; letter-spacing:-3px; font-weight:500; margin:0; }
+.section-heading p,.contact-layout p,.collab-inner>p:not(.eyebrow) { color:#555; font-size:14px; line-height:2; margin:5px 0 18px; }
+.muted,.note { color:var(--muted)!important; font-size:11px!important; }
+.section-topline { display:flex; justify-content:space-between; border-bottom:1px solid var(--line); }
+.section-topline .eyebrow { margin-bottom:18px; }
+.work-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:28px; }
+.work-image { height:280px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; color:white; overflow:hidden; }
+.work-image span { font-size:9px; letter-spacing:1.5px; }
+.work-image b { font-size:31px; line-height:.95; letter-spacing:-1px; }
+.image-travel { background:linear-gradient(155deg,#b6c1bc,#596d69 55%,#283c3a); }
+.image-creative { background:linear-gradient(145deg,#d4c8b9,#8c7769 55%,#443d39); }
+.image-brand { background:linear-gradient(145deg,#c8c8c5,#777b7a 55%,#343838); }
+.work-meta h3 { font-size:15px; font-weight:500; margin:17px 0 5px; }
+.work-meta p { color:#777; font-size:11px; margin:0; }
+.work .note { margin-top:25px; }
+.collab { background:#191919; color:white; }
+.collab-inner { padding-top:0; padding-bottom:0; }
+.collab .eyebrow { color:#aaa; }
+.collab-inner h2 { font-size:clamp(54px,8vw,96px); }
+.collab-inner>p:not(.eyebrow) { color:#bbb; max-width:480px; margin:25px 0; }
+.light-link { display:inline-block; border-bottom:1px solid #aaa; padding-bottom:10px; font-size:11px; letter-spacing:1px; }
+.contact-layout { margin-top:20px; }
+.email-link { display:inline-block; font-size:19px; border-bottom:1px solid #222; padding-bottom:8px; margin:10px 0 15px; }
+.site-footer { border-top:1px solid var(--line); min-height:90px; padding:22px 7%; display:flex; align-items:center; justify-content:space-between; }
+.site-footer p,.site-footer>a:last-child { font-size:9px; letter-spacing:1px; color:#777; }
+.site-footer .logo { color:#171717; font-size:20px; }
+@media (max-width:700px) {
+  .site-header { height:66px; }
+  .menu-toggle { display:block; }
+  .nav { display:none; position:absolute; top:65px; left:0; right:0; background:#fff; padding:25px 7%; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:22px; }
+  .nav.open { display:flex; }
+  .hero { padding-top:75px; }
+  .hero h1 { letter-spacing:-2.5px; }
+  .hero-visual { height:270px; margin-top:55px; }
+  .section-block { padding-top:90px; padding-bottom:90px; }
+  .section-heading,.contact-layout { grid-template-columns:1fr; gap:25px; }
+  .work-grid { grid-template-columns:1fr; gap:30px; }
+  .work-image { height:260px; }
+  .site-footer { gap:14px; flex-wrap:wrap; }
+}
+''',
+"script.js": r'''const langToggle = document.getElementById("langToggle");
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.getElementById("nav");
+let currentLang = "ko";
+
+langToggle.addEventListener("click", () => {
+  currentLang = currentLang === "ko" ? "en" : "ko";
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-ko][data-en]").forEach((element) => {
+    element.innerHTML = element.dataset[currentLang];
+  });
+  langToggle.textContent = currentLang === "ko" ? "EN" : "KO";
+});
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = nav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll(".nav a").forEach((link) => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+''',
+"README.md": r'''# NAME. Personal Brand Website
+
+초보자용 개인 브랜드 웹사이트 시작 프로젝트입니다.
+
+## 실행 방법
+1. 압축을 풀고 `name_personal_brand_site` 폴더를 엽니다.
+2. `index.html` 파일을 더블 클릭하면 브라우저에서 사이트를 볼 수 있습니다.
+3. 코드를 수정하려면 Visual Studio Code에서 폴더를 엽니다.
+
+## 먼저 바꿀 내용
+- `index.html`에서 `NAME`을 표시할 이름으로 변경
+- `hello@example.com`을 실제 공개용 이메일로 변경
+- 포트폴리오 예시 영역을 본인의 사진, 영상, 프로젝트로 교체
+- `style.css`에서 색상과 간격을 조정
+
+## 파일 안내
+- `index.html`: 페이지 내용과 구조
+- `style.css`: 디자인
+- `script.js`: 한국어/영어 전환, 모바일 메뉴, 연도 표시
+
+현재 문의는 이메일 앱을 여는 `mailto` 방식입니다. 실제 웹 폼으로 문의를 저장하려면 별도의 폼 서비스 또는 서버 연결이 필요합니다.
+'''
+}
+
+for name, content in files.items():
+    (base / name).write_text(content, encoding="utf-8")
+
+zip_path = Path("/mnt/data/name_personal_brand_site_starter.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    for p in base.iterdir():
+        z.write(p, arcname=f"name_personal_brand_site/{p.name}")
+
+print(f"Created: {zip_path}")
+print("Included:", ", ".join(files.keys()))
